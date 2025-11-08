@@ -54,6 +54,12 @@ Operating 24/7 with automated systems, partner networks, and community power. **
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Card%20Index%20Dividers.webp" alt="Card Index Dividers" width="25" height="25" /> Available Blocklists
 
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2400&pause=700&color=13F78A&center=true&width=650&lines=Tracking+complete.;Scammer+domain+offline.+💥🌐)](https://git.io/typing-svg)
+
+
+
+
+
 ### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Animals%20and%20Nature/Glowing%20Star.webp" alt="Glowing Star" width="25" height="25" /> Main Lists (Real-time Updates)
 
 | List | Domains | Format | Download |
@@ -154,6 +160,8 @@ if is_phishing("scam-site.com"):
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Chart%20Decreasing.webp" alt="Chart Decreasing" width="25" height="25" /> Impact Statistics
 
 ### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Newspaper.webp" alt="Newspaper" width="25" height="25" /> Achievements
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1000&color=F756F3&width=435&lines=Join+the+hunt+%E2%80%94+drain+the+scammers.+%E2%9A%94%EF%B8%8F)](https://git.io/typing-svg)
 
 | Metric | Count | Impact |
 |--------|-------|--------|
