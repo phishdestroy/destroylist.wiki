@@ -14,14 +14,9 @@
   <img src="https://img.shields.io/github/last-commit/phishdestroy/destroylist?label=Last%20Update&color=green" />
   <img src="https://img.shields.io/github/repo-size/phishdestroy/destroylist?label=Repo%20Size&color=purple" />
 </p>
-
----
-
 <p align="center">
-  <i>Advanced Phishing Protection • Real-Time Threat Response • Global Network</i>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=13F78A&center=true&random=true&width=435&lines=Advanced+Phishing+Protection;Real-Time+Threat+Response;Global+Network" alt="Typing SVG" /></a>
 </p>
-
----
 
 [![Domains](https://img.shields.io/badge/Domains-40,000+-red?style=for-the-badge&logo=shield)](https://github.com/phishdestroy/destroylist)
 [![Since](https://img.shields.io/badge/Operating%20Since-2019-purple?style=for-the-badge&logo=clock)](https://phishdestroy.io)
@@ -76,6 +71,7 @@ Operating 24/7 with automated systems, partner networks, and community power. **
 ---
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Magnifying%20Glass%20Tilted%20Right.webp" alt="Magnifying Glass Tilted Right" width="25" height="25" /> How We Hunt
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=F72727&width=435&lines=Where+we+hunt+rookie+scammers%3F+%F0%9F%92%BB%F0%9F%95%B5%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F)](https://git.io/typing-svg)
 
 ### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/People/Man%20Police%20Officer.webp" alt="Man Police Officer" width="25" height="25" /> Detection Methods
 
@@ -170,6 +166,7 @@ if is_phishing("scam-site.com"):
 
 ### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Chart%20Increasing.webp" alt="Chart Increasing" width="25" height="25" /> Growth Timeline
 
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=1AF7D7&width=435&lines=How+much+scam+cash+vanished%3F+%F0%9F%92%B8)](https://git.io/typing-svg)
 ```
 2019: 5,000 domains    ▓░░░░░░░░░
 2020: 18,000 domains   ▓▓▓░░░░░░░
@@ -197,7 +194,7 @@ Scoring rules:
 –2 points for each incorrect domain report
 If you have Trusted status and make a False Positive report, your points are fully reset to zero as a penalty.
 ```
-
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=F71A50&width=435&lines=Phishing+link+%3D+banned+link.+%F0%9F%9A%AB)](https://git.io/typing-svg)
 
 ### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Memo.webp" alt="Memo" width="25" height="25" /> What We Need
 
@@ -215,7 +212,7 @@ If you have Trusted status and make a False Positive report, your points are ful
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Smileys/Face%20With%20Peeking%20Eye.webp" alt="Face With Peeking Eye" width="25" height="25" />  False Positive?  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Smileys/Pleading%20Face.webp" alt="Pleading Face" width="25" height="25" />
 
 ### ![](https://telegram-emojis.vercel.app/api/memo) Free Appeal Process
-
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=C322F7&width=435&lines=Sorry+if+the+system+messed+up.)](https://git.io/typing-svg)
 1. Visit [phishdestroy.io/appeals](https://phishdestroy.io/appeals)
 2. Provide:
    - Your domain
