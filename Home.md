@@ -1,461 +1,245 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>PhishDestroy - Phishing Domain Blocklist</h1>
-<p><img src="https://img.shields.io/badge/Domains-40,000+-red?style=for-the-badge" alt="Domains">
-<img src="https://img.shields.io/badge/Updated-Daily-green?style=for-the-badge" alt="Updated">
-<img src="https://img.shields.io/badge/Formats-7-blue?style=for-the-badge" alt="Format"></p>
-<p>Community-driven phishing domain blocklist with real-time updates.</p>
-<p><a href="https://t.me/destroy_phish">Telegram Channel</a> • <a href="https://t.me/PhishDestroy_bot">Report Phishing Bot</a> • <a href="https://phishdestroy.io/">Website</a></p>
-<hr>
-<h2>Available Blocklists</h2>
-<h3>Main Lists</h3>
+<h1 align="center">
+  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Activities/Fishing%20Pole.png" width="30" height="30" />
+  PhishDestroy - We Act Before Victims Appear
+  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Coffin.webp" width="30" height="30" />
+</h1>
 
-List | Description | Format | Update Frequency
--- | -- | -- | --
-list.json | Complete phishing database | JSON array | Every commit
-list.txt | Plain text list | One per line | Every commit
+<p align="center">
+  <img src="https://i.imgur.com/baUMQKX.jpeg" alt="PhishDestroy Banner" width="600">
+</p>
 
 
-<hr>
-<h2>How to Use</h2>
-<h3>Pi-hole</h3>
-<p>Add to your blocklists:</p>
-<pre><code class="language-bash"># Via command line
-sudo pihole -a adlist add https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt
-sudo pihole -g
-
-# Or add via Admin Panel &gt; Group Management &gt; Adlists
-</code></pre>
-<h3>AdGuard Home</h3>
-<ol>
-<li>Go to <strong>Filters</strong> → <strong>DNS blocklists</strong></li>
-<li>Click <strong>Add blocklist</strong> → <strong>Add a custom list</strong></li>
-<li>Enter URL: <code>https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/adblock.txt</code></li>
-<li>Name: <code>PhishDestroy</code></li>
-</ol>
-<h3>uBlock Origin</h3>
-<ol>
-<li>Open uBlock settings</li>
-<li>Go to <strong>Filter lists</strong> tab</li>
-<li>Scroll to <strong>Import</strong></li>
-<li>Add: <code>https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/adblock.txt</code></li>
-</ol>
-<h3>pfSense pfBlockerNG</h3>
-<ol>
-<li>Go to <strong>Firewall</strong> → <strong>pfBlockerNG</strong> → <strong>DNSBL</strong></li>
-<li>Add new DNSBL feed:
-<ul>
-<li><strong>URL</strong>: <code>https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/domains.txt</code></li>
-<li><strong>Header/Label</strong>: PhishDestroy</li>
-</ul>
-</li>
-</ol>
-<h3>Windows Hosts File</h3>
-<pre><code class="language-powershell"># Run as Administrator
-$url = "https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt"
-$hosts = (Invoke-WebRequest -Uri $url).Content
-Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value $hosts
-</code></pre>
-<h3>Linux/Mac Hosts File</h3>
-<pre><code class="language-bash"># Backup original
-sudo cp /etc/hosts /etc/hosts.backup
-
-# Append PhishDestroy list
-curl -s https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt | sudo tee -a /etc/hosts
-</code></pre>
-<h3>Python Script</h3>
-<pre><code class="language-python">import requests
-import json
-
-# Download list
-response = requests.get('https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json')
-phishing_domains = set(response.json())
-
-# Check if domain is phishing
-def check_domain(domain):
-    if domain in phishing_domains:
-        return True
-    # Check if subdomain of phishing domain
-    parts = domain.split('.')
-    for i in range(1, len(parts)):
-        parent = '.'.join(parts[i:])
-        if parent in phishing_domains:
-            return True
-    return False
-
-# Usage
-domain = input("Enter domain to check: ")
-if check_domain(domain):
-    print(f"⚠️ {domain} is a known phishing domain!")
-else:
-    print(f"✅ {domain} is not in our database")
-</code></pre>
-<h3>Nginx Blocking</h3>
-<pre><code class="language-nginx"># Download list to map file
-# wget -O /etc/nginx/phishing.map https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt
-
-# nginx.conf
-map $host $blocked_domain {
-    include /etc/nginx/phishing.map;
-}
-
-server {
-    if ($blocked_domain) {
-        return 444;
-    }
-}
-</code></pre>
-<h3>DNS Server (Unbound)</h3>
-<pre><code class="language-bash">#!/bin/bash
-# Update script for Unbound
-
-wget -O - https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/domains.txt | \
-awk '{print "local-zone: \""$1"\" always_nxdomain"}' &gt; /etc/unbound/phishdestroy.conf
-
-# Add to unbound.conf:
-# include: "/etc/unbound/phishdestroy.conf"
-
-unbound-control reload
-</code></pre>
-<hr>
-<h2>Data Sources</h2>
-<p>PhishDestroy aggregates data from multiple sources:</p>
-<ul>
-<li><strong>MetaMask/eth-phishing-detect</strong> - Crypto phishing domains</li>
-<li><strong>mitchellkrogza/Phishing.Database</strong> - Large phishing database</li>
-<li><strong>PhishTank</strong> - Community-reported phishing</li>
-<li><strong>OpenPhish</strong> - Automated phishing detection</li>
-<li><strong>URLhaus</strong> - Malware distribution sites</li>
-<li><strong>Community Reports</strong> - Via Telegram bot <a href="https://t.me/PhishDestroy_bot">@PhishDestroy_bot</a></li>
-<li><strong>Manual Research</strong> - Security team findings</li>
-</ul>
-<hr>
-<h2>Report Phishing Domain</h2>
-<p>Found a phishing site? Report it:</p>
-<ol>
-<li><strong>Telegram Bot</strong>: Send domain to <a href="https://t.me/PhishDestroy_bot">@PhishDestroy_bot</a></li>
-<li><strong>GitHub Issue</strong>: <a href="https://github.com/phishdestroy/destroylist/issues/new">Create issue</a></li>
-<li><strong>Website</strong>: <a href="https://phishdestroy.io/report">phishdestroy.io/report</a></li>
-</ol>
-<p>Include:</p>
-<ul>
-<li>Domain/URL</li>
-<li>Screenshot (if possible)</li>
-<li>Target brand being impersonated</li>
-<li>Where you found it</li>
-</ul>
-<hr>
-<h2>False Positive?</h2>
-<p>If your domain was incorrectly flagged:</p>
-<ol>
-<li>Submit removal request: <a href="https://phishdestroy.io/appeals">phishdestroy.io/appeals</a></li>
-<li>Or create <a href="https://github.com/phishdestroy/destroylist/issues">GitHub issue</a> with:
-<ul>
-<li>Your domain</li>
-<li>Proof of ownership</li>
-<li>Explanation of legitimate use</li>
-</ul>
-</li>
-</ol>
-<p>We review appeals within 24-48 hours.</p>
-<hr>
-<h2>Automation</h2>
-<h3>GitHub Actions Daily Update</h3>
-<pre><code class="language-yaml">name: Update PhishDestroy Blocklist
-on:
-  schedule:
-    - cron: '0 */6 * * *'  # Every 6 hours
-  workflow_dispatch:
-
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Download latest blocklist
-        run: |
-          wget -O blocklist.txt https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt
-          echo "Downloaded $(wc -l &lt; blocklist.txt) domains"
-      
-      - name: Process blocklist
-        run: |
-          # Your processing logic here
-          sort -u blocklist.txt -o blocklist.txt
-</code></pre>
-<h3>Automatic Updates (Linux)</h3>
-<pre><code class="language-bash">#!/bin/bash
-# /etc/cron.daily/phishdestroy-update
-
-BLOCKLIST_URL="https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt"
-HOSTS_FILE="/etc/hosts"
-TEMP_FILE="/tmp/phishdestroy.txt"
-
-# Download latest
-wget -q -O "$TEMP_FILE" "$BLOCKLIST_URL"
-
-if [ -s "$TEMP_FILE" ]; then
-    # Remove old PhishDestroy entries
-    sed -i '/# PhishDestroy/,/# End PhishDestroy/d' "$HOSTS_FILE"
-    
-    # Add new entries
-    echo "# PhishDestroy Blocklist" &gt;&gt; "$HOSTS_FILE"
-    cat "$TEMP_FILE" &gt;&gt; "$HOSTS_FILE"
-    echo "# End PhishDestroy" &gt;&gt; "$HOSTS_FILE"
-    
-    # Restart DNS cache
-    systemctl restart systemd-resolved 2&gt;/dev/null || service dnsmasq restart 2&gt;/dev/null
-fi
-
-rm -f "$TEMP_FILE"
-</code></pre>
-<hr>
-<h2>Statistics</h2>
-<ul>
-<li><strong>Active Domains</strong>: ~40,000</li>
-<li><strong>Total Processed</strong>: 500,000+</li>
-<li><strong>Daily Additions</strong>: 500-1,000</li>
-<li><strong>False Positive Rate</strong>: &lt;0.1%</li>
-<li><strong>Sources Monitored</strong>: 50+</li>
-<li><strong>Update Frequency</strong>: Continuous</li>
-</ul>
-<hr>
-<h2>Contributing</h2>
-<p>Help us fight phishing:</p>
-<ol>
-<li><strong>Report domains</strong> via Telegram bot</li>
-<li><strong>Submit pull requests</strong> with new domains</li>
-<li><strong>Share the project</strong> with others</li>
-<li><strong>Integrate</strong> into your security tools</li>
-<li><strong>Provide feedback</strong> on false positives</li>
-</ol>
-<hr>
-<h2>Links</h2>
-<ul>
-<li><strong>Repository</strong>: <a href="https://github.com/phishdestroy/destroylist">github.com/phishdestroy/destroylist</a></li>
-<li><strong>Telegram Channel</strong>: <a href="https://t.me/destroy_phish">@destroy_phish</a></li>
-<li><strong>Report Bot</strong>: <a href="https://t.me/PhishDestroy_bot">@PhishDestroy_bot</a></li>
-<li><strong>Website</strong>: <a href="https://phishdestroy.io/">phishdestroy.io</a></li>
-<li><strong>Twitter</strong>: <a href="https://x.com/Phish_Destroy">@Phish_Destroy</a></li>
-</ul>
-<hr>
-<h2>License</h2>
-<p>MIT License - Free to use in any project, commercial or non-commercial.</p>
-<hr>
-<p><em>Maintained by the PhishDestroy team. Together we make the internet safer.</em></p></body></html><!--EndFragment-->
-</body>
-</html>
-# PhishDestroy - Phishing Domain Blocklist
-
-![Domains](https://img.shields.io/badge/Domains-40,000+-red?style=for-the-badge)
-![Updated](https://img.shields.io/badge/Updated-Daily-green?style=for-the-badge)
-![Format](https://img.shields.io/badge/Formats-7-blue?style=for-the-badge)
-
-Community-driven phishing domain blocklist with real-time updates.
-
-[[Telegram Channel](https://t.me/destroy_phish)](https://t.me/destroy_phish) • [[Report Phishing Bot](https://t.me/PhishDestroy_bot)](https://t.me/PhishDestroy_bot) • [[Website](https://phishdestroy.io/)](https://phishdestroy.io)
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=phishdestroy&label=Profile%20Views&color=blue&style=flat" />
+  <img src="https://img.shields.io/github/last-commit/phishdestroy/destroylist?label=Last%20Update&color=green" />
+  <img src="https://img.shields.io/github/repo-size/phishdestroy/destroylist?label=Repo%20Size&color=purple" />
+</p>
 
 ---
 
-## Available Blocklists
-
-### Main Lists
-
-| List | Description | Format | Update Frequency |
-|------|-------------|--------|------------------|
-| [[list.json](https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json) | Complete phishing database | JSON array | Every commit |
-| [[list.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt) | Plain text list | One per line | Every commit |
-
-### DNS Blocking Formats
-
-| Format | File | Use With |
-|--------|------|----------|
-| **Hosts** | [[hosts.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt) | Pi-hole, Windows/Linux hosts file |
-| **AdBlock** | [[adblock.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/adblock.txt)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/adblock.txt) | uBlock Origin, AdBlock Plus |
-| **Domains** | [[domains.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/domains.txt)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/domains.txt) | Pi-hole, AdGuard Home, DNSmasq |
-| **RPZ** | [[rpz.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/rpz.txt)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/rpz.txt) | BIND Response Policy Zones |
-| **Wildcards** | [[wildcard.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/wildcard.txt)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/wildcard.txt) | DNSmasq wildcard blocking |
-
-### Active Domains Only
-
-| List | Description | Note |
-|------|-------------|------|
-| [[active_domains.json](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/active_domains.json)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/active_domains.json) | DNS-verified active domains | Checked daily |
-
-### Community Aggregated
-
-| List | Sources | Update |
-|------|---------|--------|
-| [[blocklist.json](https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.json)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.json) | MetaMask, PhishTank, OpenPhish + others | Hourly |
-| [[live_blocklist.json](https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/live_blocklist.json)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/live_blocklist.json) | Same as above but DNS-verified | Hourly |
+<p align="center">
+  <i>Advanced Phishing Protection • Real-Time Threat Response • Global Network</i>
+</p>
 
 ---
 
-## How to Use
+[![Domains](https://img.shields.io/badge/Domains-40,000+-red?style=for-the-badge&logo=shield)](https://github.com/phishdestroy/destroylist)
+[![Since](https://img.shields.io/badge/Operating%20Since-2019-purple?style=for-the-badge&logo=clock)](https://phishdestroy.io)
+[![Response](https://img.shields.io/badge/Response-Real--Time-green?style=for-the-badge&logo=lightning)](https://github.com/phishdestroy/destroylist)
+[![Protection](https://img.shields.io/badge/Protection-24%2F7-blue?style=for-the-badge&logo=shield-check)](https://t.me/destroy_phish)
 
-### Pi-hole
+<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Mobile%20Phone%20With%20Arrow.webp" alt="Mobile Phone With Arrow" width="25" height="25" /> **[• Telegram](https://t.me/destroy_phish)** 
 
-Add to your blocklists:
+<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Smileys/Robot.webp" alt="Robot" width="25" height="25" /> [**• Report Bot**](https://t.me/PhishDestroy_bot) 
+
+<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Symbols/Up%20Button.webp" alt="Up Button" width="25" height="25" />**[• Website](https://phishdestroy.io)** 
+
+<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Animals%20and%20Nature/Hatching%20Chick.webp" alt="Hatching Chick" width="25" height="25" /> **• [Twitter](https://x.com/Phish_Destroy)**
+
+---
+
+## ![](https://telegram-emojis.vercel.app/api/fire) <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Tear%20Off%20Calendar.webp" alt="Tear Off Calendar" width="25" height="25" />Our Story - From Steam Scammers to Global Protection
+
+### ![](https://telegram-emojis.vercel.app/api/calendar) 2019: The Beginning
+We started as volunteers fighting Steam scammers and spammy ads. What began as a small mission grew into something much bigger.
+
+### ![](https://telegram-emojis.vercel.app/api/rocket) 2020-2022: Evolution
+From simple scam reporting to sophisticated threat intelligence. We gained unprecedented access to scammer infrastructure - not as employees, but through security research. **Root-level access to drainer panels, phishing kits, and operator infrastructure.**
+
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Bar%20Chart.webp" alt="Bar Chart" width="25" height="25" /> 2023-2024: Scale & Impact
+- **500,000+** phishing domains neutralized
+- **25+** full network takedowns
+- **15+** threat actor cells mapped
+- **50+** crypto-drainer kits destroyed
+
+### ![](https://telegram-emojis.vercel.app/api/sparkles) 2025: Today
+Operating 24/7 with automated systems, partner networks, and community power. **We don't wait for victims - we act so there are no victims at all.**
+
+---
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Card%20Index%20Dividers.webp" alt="Card Index Dividers" width="25" height="25" /> Available Blocklists
+
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Animals%20and%20Nature/Glowing%20Star.webp" alt="Glowing Star" width="25" height="25" /> Main Lists (Real-time Updates)
+
+| List | Domains | Format | Download |
+|------|---------|--------|----------|
+| **Core Database** | 40,000+ | JSON | [![](https://telegram-emojis.vercel.app/api/down-arrow) list.json](https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json) |
+| **Plain Text** | 40,000+ | TXT | [![](https://telegram-emojis.vercel.app/api/down-arrow) list.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt) |
+
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/People/Man%20Technologist.webp" alt="Man Technologist" width="25" height="25" /> Community Aggregated (Hourly Updates)
+
+| Feed | Sources | Domains | Download |
+|------|---------|---------|----------|
+| **Community Blocklist** | MetaMask, PhishTank, OpenPhish + 47 more | 100,000+ | [![](https://telegram-emojis.vercel.app/api/link) blocklist.json](https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.json) |
+| **Live Verified** | DNS-checked active threats | 35,000+ | [![](https://telegram-emojis.vercel.app/api/check-mark-button) live_blocklist.json](https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/live_blocklist.json) |
+
+---
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Magnifying%20Glass%20Tilted%20Right.webp" alt="Magnifying Glass Tilted Right" width="25" height="25" /> How We Hunt
+
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/People/Man%20Police%20Officer.webp" alt="Man Police Officer" width="25" height="25" /> Detection Methods
+
+```
+🎯 Paid Ads Monitoring     → Google, Meta, X networks
+💬 Social Media Scanning   → Telegram, Discord, Twitter  
+📧 Email Campaign Tracking → Phishing newsletters
+🌐 DNS Monitoring         → New domain registrations
+🔒 SSL Certificate Watch  → Certificate transparency logs
+🤖 Community Reports      → @PhishDestroy_bot
+```
+
+### ![](https://telegram-emojis.vercel.app/api/handshake) Partner Network
+
+- **Domain Registrars** - Immediate suspension (24h ICANN requirement)
+- **Hosting Providers** - Content removal within hours
+- **Security Vendors** - 50+ blocklist integrations
+- **Wallet Providers** - User warnings for crypto threats
+
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Locked%20With%20Key.webp" alt="Locked With Key" width="25" height="25" /> Evidence Preservation
+
+Every site archived with:
+- JavaScript encryption keys
+- Operator IDs and C2 panels  
+- Infrastructure mapping
+- On-chain transaction tracking
+- Complete evidence packages for law enforcement
+
+---
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Graduation%20Cap.webp" alt="Graduation Cap" width="25" height="25" /> Integration Guides
+
+###  Pi-hole
+
 ```bash
-# Via command line
-sudo pihole -a adlist add https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt
+# Add PhishDestroy to your blocklists
+sudo pihole -a adlist add https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt
 sudo pihole -g
-
-# Or add via Admin Panel > Group Management > Adlists
 ```
 
-### AdGuard Home
+###  AdGuard Home
 
-1. Go to **Filters** → **DNS blocklists**
-2. Click **Add blocklist** → **Add a custom list**
-3. Enter URL: `https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/adblock.txt`
-4. Name: `PhishDestroy`
+1. Settings → DNS blocklists → Add custom list
+2. URL: `https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt`
+3. Name: `PhishDestroy`
 
-### uBlock Origin
+###  uBlock Origin
 
-1. Open uBlock settings
-2. Go to **Filter lists** tab
-3. Scroll to **Import**
-4. Add: `https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/adblock.txt`
+1. Settings → Filter lists → Import
+2. Add: `https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt`
 
-### pfSense pfBlockerNG
-
-1. Go to **Firewall** → **pfBlockerNG** → **DNSBL**
-2. Add new DNSBL feed:
-   - **URL**: `https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/domains.txt`
-   - **Header/Label**: PhishDestroy
-
-### Windows Hosts File
-
-```powershell
-# Run as Administrator
-$url = "https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt"
-$hosts = (Invoke-WebRequest -Uri $url).Content
-Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value $hosts
-```
-
-### Linux/Mac Hosts File
-
-```bash
-# Backup original
-sudo cp /etc/hosts /etc/hosts.backup
-
-# Append PhishDestroy list
-curl -s https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt | sudo tee -a /etc/hosts
-```
-
-### Python Script
+### Python Integration
 
 ```python
 import requests
 import json
 
-# Download list
+# Download our blocklist
 response = requests.get('https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json')
 phishing_domains = set(response.json())
 
-# Check if domain is phishing
-def check_domain(domain):
+def is_phishing(domain):
+    """Check if domain is in PhishDestroy database"""
     if domain in phishing_domains:
         return True
-    # Check if subdomain of phishing domain
+    # Check subdomains
     parts = domain.split('.')
     for i in range(1, len(parts)):
-        parent = '.'.join(parts[i:])
-        if parent in phishing_domains:
+        if '.'.join(parts[i:]) in phishing_domains:
             return True
     return False
 
-# Usage
-domain = input("Enter domain to check: ")
-if check_domain(domain):
-    print(f"⚠️ {domain} is a known phishing domain!")
-else:
-    print(f"✅ {domain} is not in our database")
-```
-
-### Nginx Blocking
-
-```nginx
-# Download list to map file
-# wget -O /etc/nginx/phishing.map https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt
-
-# nginx.conf
-map $host $blocked_domain {
-    include /etc/nginx/phishing.map;
-}
-
-server {
-    if ($blocked_domain) {
-        return 444;
-    }
-}
-```
-
-### DNS Server (Unbound)
-
-```bash
-#!/bin/bash
-# Update script for Unbound
-
-wget -O - https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/domains.txt | \
-awk '{print "local-zone: \""$1"\" always_nxdomain"}' > /etc/unbound/phishdestroy.conf
-
-# Add to unbound.conf:
-# include: "/etc/unbound/phishdestroy.conf"
-
-unbound-control reload
+# Example usage
+if is_phishing("scam-site.com"):
+    print("⚠️ PHISHING DETECTED - BLOCKED BY PHISHDESTROY")
 ```
 
 ---
 
-## Data Sources
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Chart%20Decreasing.webp" alt="Chart Decreasing" width="25" height="25" /> Impact Statistics
 
-PhishDestroy aggregates data from multiple sources:
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Newspaper.webp" alt="Newspaper" width="25" height="25" /> Achievements
 
-- **MetaMask/eth-phishing-detect** - Crypto phishing domains
-- **mitchellkrogza/Phishing.Database** - Large phishing database
-- **PhishTank** - Community-reported phishing
-- **OpenPhish** - Automated phishing detection
-- **URLhaus** - Malware distribution sites
-- **Community Reports** - Via Telegram bot [[@PhishDestroy_bot](https://t.me/PhishDestroy_bot)](https://t.me/PhishDestroy_bot)
-- **Manual Research** - Security team findings
+| Metric | Count | Impact |
+|--------|-------|--------|
+| **Domains Neutralized** | 500,000+ | Millions protected |
+| **Active Monitoring** | 40,000/day | Real-time protection |
+| **Network Takedowns** | 25+ | Major operations disrupted |
+| **Threat Actors Mapped** | 15+ cells | Criminal networks exposed |
+| **Drainer Kits Killed** | 50+ | Crypto theft prevented |
+| **False Positive Rate** | <0.1% | Accuracy guaranteed |
 
----
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Chart%20Increasing.webp" alt="Chart Increasing" width="25" height="25" /> Growth Timeline
 
-## Report Phishing Domain
-
-Found a phishing site? Report it:
-
-1. **Telegram Bot**: Send domain to [[@PhishDestroy_bot](https://t.me/PhishDestroy_bot)](https://t.me/PhishDestroy_bot)
-2. **GitHub Issue**: [[Create issue](https://github.com/phishdestroy/destroylist/issues/new)](https://github.com/phishdestroy/destroylist/issues/new)
-3. **Website**: [[phishdestroy.io/report](https://phishdestroy.io/report)](https://phishdestroy.io/report)
-
-Include:
-- Domain/URL
-- Screenshot (if possible)
-- Target brand being impersonated
-- Where you found it
+```
+2019: 5,000 domains    ▓░░░░░░░░░
+2020: 18,000 domains   ▓▓▓░░░░░░░
+2021: 75,000 domains   ▓▓▓▓▓░░░░░
+2022: 150,000 domains  ▓▓▓▓▓▓▓░░░
+2023: 300,000 domains  ▓▓▓▓▓▓▓▓░░
+2024: 450,000 domains  ▓▓▓▓▓▓▓▓▓░
+2025: 500,000+ domains ▓▓▓▓▓▓▓▓▓▓
+```
 
 ---
 
-## False Positive?
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Megaphone.webp" alt="Megaphone" width="25" height="25" /> Report Phishing
 
-If your domain was incorrectly flagged:
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Animals%20and%20Nature/High%20Voltage.webp" alt="High Voltage" width="25" height="25" /> Fastest Method - Telegram Bot
 
-1. Submit removal request: [[phishdestroy.io/appeals](https://phishdestroy.io/appeals)](https://phishdestroy.io/appeals)
-2. Or create [[GitHub issue](https://github.com/phishdestroy/destroylist/issues)](https://github.com/phishdestroy/destroylist/issues) with:
+Send domain to **@[PhishDestroy_bot](https://t.me/PhishDestroy_bot)**
+```
+There’s a ranking and damage tracking system.
+When you reach 100 points, you unlock auto-approval for domains and access to the Batch Report feature.
+The bot also includes a scammer damage tracking system that calculates the total impact of your reports — showing how much damage you’ve dealt to scam networks based on verified domain takedowns.
+
+Scoring rules:
++1 point for each correctly reported scam domain
+–2 points for each incorrect domain report
+If you have Trusted status and make a False Positive report, your points are fully reset to zero as a penalty.
+```
+
+
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Memo.webp" alt="Memo" width="25" height="25" /> What We Need
+
+- **Domain/URL** - The phishing site or scam
+
+### <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Hourglass%20Done.webp" alt="Hourglass Done" width="25" height="25" />  Response Time
+
+- **Bot acknowledgment**: Instant
+- **Initial scan**: 2-5 minutes
+- **Verification**: 10-15 minutes
+- **Global blocking**: <1 hour
+
+---
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Smileys/Face%20With%20Peeking%20Eye.webp" alt="Face With Peeking Eye" width="25" height="25" />  False Positive?  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Smileys/Pleading%20Face.webp" alt="Pleading Face" width="25" height="25" />
+
+### ![](https://telegram-emojis.vercel.app/api/memo) Free Appeal Process
+
+1. Visit [phishdestroy.io/appeals](https://phishdestroy.io/appeals)
+2. Provide:
    - Your domain
-   - Proof of ownership
-   - Explanation of legitimate use
-
-We review appeals within 24-48 hours.
+   - Business explanation
+3. **Review time**: 24-48 hours
+4. **Cost**: FREE (we never charge)
 
 ---
 
-## Automation
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Smileys/Shushing%20Face.webp" alt="Shushing Face" width="25" height="25" /> For Scammers Reading This
 
-### GitHub Actions Daily Update
+**Keep reporting each other.** It helps us cluster your networks faster.
+
+In 5/5 CIS groups analyzed:
+- Revenue filters skim your funds upstream
+- You see <5% of total take
+- You are disposable to your operators
+- **Your "partners" are your biggest threat**
+
+---
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Smileys/Robot.webp" alt="Robot" width="25" height="25" /> Automation
+
+### GitHub Actions Integration
 
 ```yaml
 name: Update PhishDestroy Blocklist
@@ -470,85 +254,61 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Download latest blocklist
+      - name: Download PhishDestroy list
         run: |
-          wget -O blocklist.txt https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt
-          echo "Downloaded $(wc -l < blocklist.txt) domains"
+          wget -O phishing.json https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json
+          echo "![](https://telegram-emojis.vercel.app/api/check-mark-button) Downloaded $(jq '. | length' phishing.json) domains"
       
-      - name: Process blocklist
+      - name: Update protection
         run: |
-          # Your processing logic here
-          sort -u blocklist.txt -o blocklist.txt
-```
-
-### Automatic Updates (Linux)
-
-```bash
-#!/bin/bash
-# /etc/cron.daily/phishdestroy-update
-
-BLOCKLIST_URL="https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/hosts.txt"
-HOSTS_FILE="/etc/hosts"
-TEMP_FILE="/tmp/phishdestroy.txt"
-
-# Download latest
-wget -q -O "$TEMP_FILE" "$BLOCKLIST_URL"
-
-if [ -s "$TEMP_FILE" ]; then
-    # Remove old PhishDestroy entries
-    sed -i '/# PhishDestroy/,/# End PhishDestroy/d' "$HOSTS_FILE"
-    
-    # Add new entries
-    echo "# PhishDestroy Blocklist" >> "$HOSTS_FILE"
-    cat "$TEMP_FILE" >> "$HOSTS_FILE"
-    echo "# End PhishDestroy" >> "$HOSTS_FILE"
-    
-    # Restart DNS cache
-    systemctl restart systemd-resolved 2>/dev/null || service dnsmasq restart 2>/dev/null
-fi
-
-rm -f "$TEMP_FILE"
+          # Your integration logic here
+          echo "Protection updated!"
 ```
 
 ---
 
-## Statistics
+## ![](https://telegram-emojis.vercel.app/api/books) Other Projects
 
-- **Active Domains**: ~40,000
-- **Total Processed**: 500,000+
-- **Daily Additions**: 500-1,000
-- **False Positive Rate**: <0.1%
-- **Sources Monitored**: 50+
-- **Update Frequency**: Continuous
-
----
-
-## Contributing
-
-Help us fight phishing:
-
-1. **Report domains** via Telegram bot
-2. **Submit pull requests** with new domains
-3. **Share the project** with others
-4. **Integrate** into your security tools
-5. **Provide feedback** on false positives
+| Project | Description | Link |
+|---------|-------------|------|
+| **ScamIntelLogs** | Telegram scammer chat archives | [GitHub](https://github.com/phishdestroy/ScamIntelLogs) |
+| **Twitter Archive** | 138K phishing reports from @CarlyGriggs13 | [GitHub](https://github.com/phishdestroy/x-twitter-archive-CarlyGriggs13) |
+| **Medium Archive** | Phishing cleanup on Medium platform | [Archive](https://phishdestroy.github.io/medium-archive-phishdestroy/) |
 
 ---
 
-## Links
+## ![](https://telegram-emojis.vercel.app/api/handshake) Join the Fight
 
-- **Repository**: [[github.com/phishdestroy/destroylist](https://github.com/phishdestroy/destroylist)](https://github.com/phishdestroy/destroylist)
-- **Telegram Channel**: [[@destroy_phish](https://t.me/destroy_phish)](https://t.me/destroy_phish)
-- **Report Bot**: [[@PhishDestroy_bot](https://t.me/PhishDestroy_bot)](https://t.me/PhishDestroy_bot)
-- **Website**: [[phishdestroy.io](https://phishdestroy.io/)](https://phishdestroy.io)
-- **Twitter**: [[@Phish_Destroy](https://x.com/Phish_Destroy)](https://x.com/Phish_Destroy)
+### ![](https://telegram-emojis.vercel.app/api/megaphone) How You Can Help
+
+1. **Report domains** → [@PhishDestroy_bot](https://t.me/PhishDestroy_bot)
+2. **Share our lists** → Protect your community
+3. **Integrate blocklists** → In your tools
+4. **Follow updates** → [@destroy_phish](https://t.me/destroy_phish)
+5. **Spread awareness** → Share with others
+
+---
+![alt](https://user-images.githubusercontent.com/74038190/235223599-0eadbd7c-c916-4f24-af9d-9242730e6172.gif)
+## ![](https://telegram-emojis.vercel.app/api/link) Links & Resources
+
+[![GitHub](https://img.shields.io/badge/GitHub-destroylist-black?style=for-the-badge&logo=github)](https://github.com/phishdestroy/destroylist)
+[![Telegram](https://img.shields.io/badge/Telegram-Channel-blue?style=for-the-badge&logo=telegram)](https://t.me/destroy_phish)
+[![Bot](https://img.shields.io/badge/Report-Bot-red?style=for-the-badge&logo=robot)](https://t.me/PhishDestroy_bot)
+[![Website](https://img.shields.io/badge/Website-phishdestroy.io-green?style=for-the-badge&logo=globe)](https://phishdestroy.io)
+[![Twitter](https://img.shields.io/badge/Twitter-@Phish__Destroy-1DA1F2?style=for-the-badge&logo=twitter)](https://x.com/Phish_Destroy)
 
 ---
 
-## License
+## ![](https://telegram-emojis.vercel.app/api/scroll) License
 
-MIT License - Free to use in any project, commercial or non-commercial.
+**MIT License** - Free, open, yours to hack!
 
 ---
 
-*Maintained by the PhishDestroy team. Together we make the internet safer.*
+![alt](https://user-images.githubusercontent.com/74038190/214644145-264f4759-7633-441e-9d67-d8dda9d50d26.gif)
+
+**"We act so there are no victims at all."**
+
+*PhishDestroy Team • Operating Since 2019 • Independent • Public • Non-commercial*
+
+![](https://telegram-emojis.vercel.app/api/fire) **Together We Make the Internet Safer** ![](https://telegram-emojis.vercel.app/api/fire)
