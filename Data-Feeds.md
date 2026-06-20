@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&text=Data+Feeds&fontColor=ffffff&animation=fadeIn&fontSize=44&desc=All+available+blocklist+formats+and+endpoints&descAlignY=62&descSize=16" width="100%"/>
+<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-feeds.svg" width="100%"/>
 
 <p align="center">
 <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/phishdestroy/destroylist/main/count.json&style=for-the-badge&color=FF0000&label=Primary"/>
@@ -65,4 +65,4 @@ Six formats per tier — pick what your tool needs:
 
 > ⚠️ **Cloaking warning:** Sites that serve blank pages to scanners still appear in Primary/Community. A domain absent from content feeds ≠ safe. Always use Primary or Community for full protection.
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>
+

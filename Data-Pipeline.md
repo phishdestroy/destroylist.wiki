@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&text=Data+Pipeline&fontColor=ffffff&animation=fadeIn&fontSize=44&desc=From+discovery+to+publication&descAlignY=62&descSize=16" width="100%"/>
+<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-pipeline.svg" width="100%"/>
 
 <p align="center">
 <a href="https://github.com/phishdestroy/destroylist"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1000&color=FF0000&center=true&width=700&lines=Discovery+%E2%86%92+Ingestion+%E2%86%92+Validation+%E2%86%92+DNS+Check+%E2%86%92+HTTP+Check+%E2%86%92+Distribution" alt="Pipeline"/></a>
@@ -98,4 +98,4 @@ Separate validator checks actual page content:
 | `purge.yml` | Manual dispatch / allowlist push | Remove domain from all lists |
 | `update_stats.yml` | Scheduled | Update daily/weekly/monthly counters |
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>
+

@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&text=Report+Phishing&fontColor=ffffff&animation=fadeIn&fontSize=44&desc=Telegram+bot+%C2%B7+GitHub+issue+%C2%B7+API&descAlignY=62&descSize=16" width="100%"/>
+<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-reporting.svg" width="100%"/>
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
@@ -68,4 +68,4 @@ Full docs → [API Reference](API-Reference)
 4. Domain published to all feeds and announced on Telegram channel
 5. Evidence archived internally for law enforcement use
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>
+

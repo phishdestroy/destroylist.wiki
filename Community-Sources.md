@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&text=Community+Sources&fontColor=ffffff&animation=fadeIn&fontSize=40&desc=13%2B+threat+intelligence+feeds+%C2%B7+updated+every+2+hours&descAlignY=62&descSize=16" width="100%"/>
+<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-sources.svg" width="100%"/>
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
@@ -61,4 +61,4 @@ Open a [GitHub issue](https://github.com/phishdestroy/destroylist/issues/new) wi
 
 `community/state.json` tracks the last-seen hash of each source. If a source is unchanged since the last sync, it's skipped — avoiding redundant processing and keeping the commit history clean.
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>
+

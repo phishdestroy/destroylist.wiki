@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&text=Root+Lists&fontColor=ffffff&animation=fadeIn&fontSize=44&desc=Registrable+root+domains+%C2%B7+Infrastructure+excluded&descAlignY=62&descSize=16" width="100%"/>
+<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-rootlists.svg" width="100%"/>
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
@@ -44,4 +44,4 @@ Excluded categories:
 
 The **Services** list captures these separately — useful for monitoring abuse on specific platforms.
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>
+
