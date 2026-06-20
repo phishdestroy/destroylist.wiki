@@ -28,7 +28,7 @@ This makes root lists ideal for:
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Gear.png" width="22" height="22" /> Infrastructure Exclusion
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png" width="22" height="22" /> Infrastructure Exclusion
 
 Hosting platforms are **excluded from root lists** — they aren't phishing domains themselves, just infrastructure being abused. Entries on these platforms go to the **Services** list instead.
 

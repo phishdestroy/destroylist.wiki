@@ -60,7 +60,7 @@ Full docs → [API Reference](API-Reference)
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
-## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Gear.png" width="22" height="22" /> What Happens After Submission
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png" width="22" height="22" /> What Happens After Submission
 
 1. Domain scanned — DNS, VirusTotal, URLScan, internal heuristics
 2. If confirmed — added to `list.json`
