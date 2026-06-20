@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-api.svg" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&fontColor=ffffff&animation=fadeIn&text=API+Reference&fontSize=44&desc=Free+%C2%B7+No+key+required+%C2%B7+api.destroy.tools&descAlignY=62&descSize=16" width="100%"/>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Base%20URL-api.destroy.tools-FF0000?style=for-the-badge&logo=fastapi&logoColor=white"/>
@@ -111,4 +111,4 @@ async function checkDomain(domain) {
 }
 ```
 
-
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>

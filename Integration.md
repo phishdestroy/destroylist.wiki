@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-integration.svg" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&fontColor=ffffff&animation=fadeIn&text=Integration+Guide&fontSize=40&desc=Add+PhishDestroy+to+your+stack&descAlignY=62&descSize=16" width="100%"/>
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
@@ -125,4 +125,4 @@ jobs:
           echo "Loaded $(jq '. | length' phishing.json) domains"
 ```
 
-
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>
