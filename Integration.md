@@ -1,130 +1,113 @@
-<div align="center">
-<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-integration.svg" width="900"/>
-</div>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&text=Integration+Guide&fontColor=ffffff&animation=fadeIn&fontSize=40&desc=Add+PhishDestroy+to+your+stack&descAlignY=62&descSize=16" width="100%"/>
 
----
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
-## Pi-hole
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Puzzle%20Piece.png" width="22" height="22" /> Pi-hole
 
-Settings → Blocklists → Add:
+```bash
+sudo pihole -a adlist add https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/hosts.txt
+sudo pihole -g
+```
 
+Or via web UI: **Group Management → Adlists → Add**
+
+| List | URL |
+|:-----|:----|
+| Primary (hosts) | `https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/hosts.txt` |
+| Community (hosts) | `https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/hosts.txt` |
+
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
+
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Shield.png" width="22" height="22" /> AdGuard Home
+
+1. **Settings → DNS blocklists → Add blocklist → Add a custom list**
+2. Name: `PhishDestroy Primary`
+3. URL:
 ```
 https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/hosts.txt
 ```
 
-Then update gravity:
-```bash
-pihole -g
-```
-
-For maximum coverage add community too:
+For maximum coverage add Community too:
 ```
 https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/hosts.txt
 ```
 
----
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
-## AdGuard Home
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" width="22" height="22" /> uBlock Origin / AdGuard Browser
 
-Filters → DNS Blocklists → Add blocklist:
-
+1. Open extension settings → **Filter lists → Import**
+2. Add URL:
 ```
 https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/adblock.txt
 ```
 
-Name: `PhishDestroy Primary`
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
----
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Gear.png" width="22" height="22" /> DNS Resolvers
 
-## uBlock Origin
-
-Settings → Filter lists → Import:
-
-```
-https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/adblock.txt
-```
-
----
-
-## pfSense / OPNsense (Unbound)
-
-```
-https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/unbound.conf
-```
-
----
-
-## BIND / Knot DNS (RPZ)
-
-```
-https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/rpz.zone
-```
-
----
-
-## Dnsmasq
-
+**Unbound** (`unbound.conf`):
 ```bash
-curl -fsSL https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/dnsmasq.conf \
-  -o /etc/dnsmasq.d/phishdestroy.conf
-systemctl reload dnsmasq
+include: "/etc/unbound/phishdestroy.conf"
 ```
+Download: `https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/unbound.conf`
 
----
+**Dnsmasq**:
+```bash
+conf-file=/etc/dnsmasq.d/phishdestroy.conf
+```
+Download: `https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/dnsmasq.conf`
 
-## All Format URLs
+**BIND RPZ**:
+```bind
+response-policy { zone "phishdestroy.rpz"; };
+```
+Download: `https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/rpz.zone`
 
-| Format | Primary Active | Community Active |
-|:-------|:--------------|:----------------|
-| Hosts | [hosts.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/hosts.txt) | [hosts.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/hosts.txt) |
-| AdBlock | [adblock.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/adblock.txt) | [adblock.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/adblock.txt) |
-| Dnsmasq | [dnsmasq.conf](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/dnsmasq.conf) | [dnsmasq.conf](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/dnsmasq.conf) |
-| Unbound | [unbound.conf](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/unbound.conf) | [unbound.conf](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/unbound.conf) |
-| RPZ | [rpz.zone](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/rpz.zone) | [rpz.zone](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/rpz.zone) |
-| Domains | [domains.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/domains.txt) | [domains.txt](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/domains.txt) |
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
----
-
-## Python
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals%20and%20Nature/Snake.png" width="22" height="22" /> Python
 
 ```python
 import requests
 
-blocklist = set(requests.get(
-    "https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json"
-).json())
+def load_blocklist() -> set:
+    r = requests.get("https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json")
+    return set(r.json())
 
-def is_phishing(domain: str) -> bool:
-    domain = domain.lower().strip()
-    if domain in blocklist:
-        return True
-    parts = domain.split(".")
-    for i in range(1, len(parts) - 1):
+def is_phishing(domain: str, blocklist: set) -> bool:
+    parts = domain.lower().split(".")
+    for i in range(len(parts)):
         if ".".join(parts[i:]) in blocklist:
             return True
     return False
+
+blocklist = load_blocklist()
+print(is_phishing("scam-site.xyz", blocklist))  # True / False
 ```
 
-Or use the [API](API-Reference) for real-time scoring without downloading the full list.
+Or use the [API](API-Reference) for single lookups without downloading the full list.
 
----
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
-## curl
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Globe%20with%20Meridians.png" width="22" height="22" /> JavaScript / Node.js
 
-```bash
-# Download plain list
-curl -fsSL https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt -o phishdestroy.txt
+```javascript
+const res = await fetch("https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json");
+const blocklist = new Set(await res.json());
 
-# Check if domain is listed
-curl -fsSL https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt | grep -q "^suspicious-site.com$" && echo BLOCKED
+function isPhishing(domain) {
+  const parts = domain.toLowerCase().split(".");
+  return parts.some((_, i) => blocklist.has(parts.slice(i).join(".")));
+}
 ```
 
----
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
-## GitHub Actions (auto-update)
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Rocket.png" width="22" height="22" /> GitHub Actions — Auto-update
 
 ```yaml
-name: Update PhishDestroy blocklist
+name: Update PhishDestroy Blocklist
 on:
   schedule:
     - cron: '0 */6 * * *'
@@ -134,9 +117,12 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: Download latest list
+      - uses: actions/checkout@v4
+      - name: Download PhishDestroy list
         run: |
-          curl -fsSL https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json \
-            -o phishdestroy.json
-          echo "Domains: $(jq length phishdestroy.json)"
+          curl -sSL https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json \
+            -o phishing.json
+          echo "Loaded $(jq '. | length' phishing.json) domains"
 ```
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>

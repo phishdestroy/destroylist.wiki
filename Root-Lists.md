@@ -1,61 +1,47 @@
-<div align="center">
-<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-rootlists.svg" width="900"/>
-</div>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&text=Root+Lists&fontColor=ffffff&animation=fadeIn&fontSize=44&desc=Registrable+root+domains+%C2%B7+Infrastructure+excluded&descAlignY=62&descSize=16" width="100%"/>
 
-Root lists contain only registrable root domains — no subdomains, no hosting platform roots.
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
----
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Card%20Index%20Dividers.png" width="22" height="22" /> What are Root Lists?
 
-## Why Root Lists Exist
+Root lists contain only **registrable root domains** — no subdomains, no paths. If the blocklist has `phishing.vercel.app`, the root list skips it entirely (Vercel is infrastructure, not a phishing domain). If it has `evil-wallet.xyz`, the root list includes `evil-wallet.xyz`.
 
-The main lists contain full hostnames including subdomains on shared platforms:
+This makes root lists ideal for:
+- **DNS-level blocking** (Unbound, BIND RPZ, pfSense)
+- **Firewall rules** where wildcard matching covers all subdomains
+- **Deduplication** — one entry blocks the whole domain
 
-```
-evil-wallet.pages.dev
-steal-crypto.vercel.app
-phish-site.netlify.app
-```
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
-Blocking `pages.dev` or `vercel.app` globally would break thousands of legitimate sites. These entries stay in the main lists but are **excluded** from root lists and separated into `services_domains.json`.
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/File%20Folder.png" width="22" height="22" /> Downloads
 
-Root lists are safe for DNS resolvers and firewalls that block at the domain level.
+| | All Roots | Services Only |
+|:--|:-:|:-:|
+| 🔴 **Primary** | [![JSON](https://img.shields.io/badge/JSON-FF0000?style=flat-square&logo=json&logoColor=white)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/active_root_domains.json) [![TXT](https://img.shields.io/badge/TXT-333333?style=flat-square)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/active_root_domains.txt) | [![JSON](https://img.shields.io/badge/JSON-555555?style=flat-square&logo=json&logoColor=white)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/services_domains.json) [![TXT](https://img.shields.io/badge/TXT-333333?style=flat-square)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/services_domains.txt) |
+| ⚫ **Community** | [![JSON](https://img.shields.io/badge/JSON-990000?style=flat-square&logo=json&logoColor=white)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/community_root_domains.json) [![TXT](https://img.shields.io/badge/TXT-333333?style=flat-square)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/community_root_domains.txt) | [![JSON](https://img.shields.io/badge/JSON-555555?style=flat-square&logo=json&logoColor=white)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/community_services_domains.json) [![TXT](https://img.shields.io/badge/TXT-333333?style=flat-square)](https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/community_services_domains.txt) |
 
----
+**Format files** (domains.txt / hosts / adblock / dnsmasq / unbound / rpz):
 
-## Available Root Lists
+| | Primary | Primary Live | Community | Community Live |
+|:--|:-:|:-:|:-:|:-:|
+| **formats/** | [📁](https://github.com/phishdestroy/destroylist/tree/main/rootlist/formats/primary) | [📁](https://github.com/phishdestroy/destroylist/tree/main/rootlist/formats/primary_active) | [📁](https://github.com/phishdestroy/destroylist/tree/main/rootlist/formats/community) | [📁](https://github.com/phishdestroy/destroylist/tree/main/rootlist/formats/community_active) |
 
-| List | File | Description |
-|:-----|:-----|:------------|
-| Primary roots | `rootlist/active_root_domains.json` | All validated primary roots |
-| Primary live roots | `rootlist/online_root_domains.json` | DNS-confirmed active primary roots |
-| Primary services | `rootlist/services_domains.json` | Phishing subdomains on hosting platforms |
-| Community roots | `rootlist/community_root_domains.json` | All community roots |
-| Community live roots | `rootlist/community_online_root_domains.json` | DNS-confirmed active community roots |
-| Community services | `rootlist/community_services_domains.json` | Community hosting platform subdomains |
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
-Each JSON has a `.txt` sidecar with one domain per line.
+## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Gear.png" width="22" height="22" /> Infrastructure Exclusion
 
----
+Hosting platforms are **excluded from root lists** — they aren't phishing domains themselves, just infrastructure being abused. Entries on these platforms go to the **Services** list instead.
 
-## Excluded Infrastructure
+Excluded categories:
 
-Hosting platforms excluded from root lists (phishing subdomains on these go to `services_domains.json` instead):
+| Category | Examples |
+|:---------|:---------|
+| **Cloud hosting** | `vercel.app`, `netlify.app`, `pages.dev`, `workers.dev`, `fly.dev`, `railway.app`, `render.com`, `herokuapp.com` |
+| **Site builders** | `wixsite.com`, `weebly.com`, `wordpress.com`, `webflow.io`, `carrd.co`, `framer.app`, `bubble.io` |
+| **Cloud storage** | `amazonaws.com`, `azurewebsites.net`, `digitaloceanspaces.com`, `r2.dev` |
+| **Dev/preview** | `ngrok.io`, `trycloudflare.com`, `glitch.me`, `replit.app`, `gitpod.io` |
+| **Decentralized** | `ipfs.io`, `arweave.net`, `eth.limo`, `fleek.co`, `ic0.app` |
 
-**Multi-tenant hosting:**
-`vercel.app` · `netlify.app` · `pages.dev` · `workers.dev` · `github.io` · `render.com` · `onrender.com` · `firebaseapp.com` · `web.app` · `amazonaws.com` · `cloudfront.net` · `amplifyapp.com` · `r2.dev` · `edgeone.dev` · `edgeone.app` · `fly.dev` · `fly.io` · `railway.app` · `herokuapp.com` · `azurewebsites.net` · `replit.dev` · `replit.app` · `surge.sh` · `ngrok.io` · `ngrok-free.app` · `trycloudflare.com` · `glitch.me` · `lovable.app` · `wasmer.app` · `tiiny.host` · `duckdns.org` · `dynv6.net` and more
+The **Services** list captures these separately — useful for monitoring abuse on specific platforms.
 
-**Website builders:**
-`wixsite.com` · `wixstudio.com` · `weebly.com` · `wordpress.com` · `blogspot.com` (all regional variants) · `webflow.io` · `square.site` · `godaddysites.com` · `framer.app` · `framer.ai` · `bubble.io` · `bubbleapps.io` · `carrd.co` · `created.app` · `canva.site` · `daftpage.com` · `strikingly.com` and more
-
-**Web3 / decentralized storage:**
-`ipfs.io` · `cloudflare-ipfs.com` · `dweb.link` · `arweave.net` · `ic0.app` · `ipfs.w3s.link` · `4everland.app` · `eth.limo` · `fleek.co` · `pinata.cloud`
-
-**SaaS:** `teachable.com` · `zapier.app`
-
-> Full list: [`scripts/utils.py → PROVIDER_GROUPS`](https://github.com/phishdestroy/destroylist/blob/main/scripts/utils.py)
-
----
-
-## Provider Analytics
-
-`rootlist/providers_root_domains.json` and `rootlist/community_providers_root_domains.json` contain per-provider breakdown: how many phishing entries use each hosting platform, with counts and individual subdomains. Useful for abuse reporting to specific providers.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B0000,100:030810&height=80&section=footer" width="100%"/>
