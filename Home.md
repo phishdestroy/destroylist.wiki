@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030810,100:8B0000&height=200&fontColor=ffffff&animation=fadeIn&text=PhishDestroy+Wiki&fontSize=40&desc=Phishing+%26+Scam+Blocklist+%C2%B7+Since+2019&descAlignY=62&descSize=16" width="100%"/>
+<img src="https://raw.githubusercontent.com/phishdestroy/destroylist/main/.github/wiki-banner-home.svg" width="100%"/>
 
 <p align="center">
 <a href="https://github.com/phishdestroy/destroylist"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=20&duration=3000&pause=1000&color=FF0000&center=true&width=600&lines=40%2C000%2B+Phishing+Domains+Blocked;Real-Time+Threat+Intelligence;Free+%C2%B7+Open+%C2%B7+Community-Powered" alt="Typing SVG"/></a>
