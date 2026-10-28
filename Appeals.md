@@ -8,7 +8,7 @@
 <a href="https://phishdestroy.io/appeals"><img src="https://img.shields.io/badge/Submit%20Appeal-phishdestroy.io%2Fappeals-FF0000?style=for-the-badge&logo=google-chrome&logoColor=white"/></a>
 </p>
 
-Fill in your domain and explain your business. Review within **24–48 hours**.
+Send the domain and a short explanation. **No evidence or proof of ownership is required.** Clear cases are approved automatically. If an operator has not decided within **24 hours**, the form approves the appeal automatically. Keep your appeal ID to track the outcome.
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
@@ -19,17 +19,18 @@ Fill in your domain and explain your business. Review within **24–48 hours**.
 </p>
 
 Include:
-- Your domain
-- Why it was likely flagged (similar name, shared hosting, etc.)
-- Business context or ownership proof
+- The domain
+- A short explanation of what you think is wrong
+
+Screenshots and links are optional. We do the verification; no proof of ownership is required. For automated review and an appeal tracking ID, use the form above.
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png" width="22" height="22" /> What Happens After Approval
 
-1. Domain added to `allow/allowlist.json`
-2. `validate_and_clean.py` removes it from all lists automatically on next run
-3. Protected from re-addition by community sources
+1. Approved appeals remove the domain from our published data.
+2. Operator-confirmed false positives are also added to `allow/allowlist.json`; the cleaner applies those exclusions to our primary and community copies.
+3. Automatic approval does not itself add a permanent allowlist entry. External services refresh their own copies on their own schedules.
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
@@ -37,13 +38,13 @@ Include:
 
 **Primary list** (`list.json`) — we control this directly. Appeals resolved fast.
 
-**Community list** (`community/blocklist.json`) — aggregated from external sources. We add your domain to the allowlist immediately, but the original source may still list it. For permanent removal from external feeds, contact the source directly — see [Community Sources](Community-Sources).
+**Community list** (`community/blocklist.json`) — aggregated from external sources. An approved correction removes the domain from our published copy. Operator-confirmed false positives also receive an allowlist exclusion, but the original source may still list the domain. For permanent removal from external feeds, contact the source directly — see [Community Sources](Community-Sources).
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Magnifying%20Glass%20Tilted%20Right.png" width="22" height="22" /> Transparency
 
-We never charge for appeals. Every removal is documented in the commit history of `allow/allowlist.json`.
+We never charge for appeals. Published removals can be inspected in the repository commit history. Operator-confirmed false-positive exclusions are recorded separately in `allow/allowlist.json`.
 
 Verify a domain's current status:
 ```bash

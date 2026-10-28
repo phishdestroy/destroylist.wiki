@@ -3,10 +3,14 @@
 <p align="center">
 <img src="https://img.shields.io/badge/Base%20URL-api.destroy.tools-FF0000?style=for-the-badge&logo=fastapi&logoColor=white"/>
 <img src="https://img.shields.io/badge/Auth-None%20required-00AA00?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Rate%20Limit-Open-0088FF?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Rate%20Limits-Per%20IP-0088FF?style=for-the-badge"/>
 </p>
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
+
+The [OpenAPI specification](https://api.destroy.tools/openapi.json) is the current contract. No API key is required. Per-IP quotas are **300 data units/minute**; intelligence routes have **30 units/minute and 1,000/day**. Costs vary by endpoint. On HTTP 429, respect `Retry-After`.
+
+Confirmed additions and deletions reach the API within about a minute; repository changes synchronize within minutes. A full re-read runs daily. Source feeds have their own refresh schedules.
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Satellite%20Antenna.png" width="22" height="22" /> Endpoints
 
@@ -15,7 +19,7 @@
 | `GET` | `/v1/check?domain=` | Single domain lookup |
 | `POST` | `/v1/check/bulk` | Bulk check up to 500 domains |
 | `GET` | `/v1/search?q=` | Keyword search across blocked domains |
-| `GET` | `/v1/feed/{list}` | Download full feed (`primary`, `community`, `active`) |
+| `GET` | `/v1/feed/{list}` | Download full feed (`primary`, `community`, and their `_active` / `_content` subsets) |
 | `GET` | `/v1/stats` | Live statistics |
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
@@ -26,15 +30,20 @@
 curl "https://api.destroy.tools/v1/check?domain=suspicious-site.xyz"
 ```
 
-**Response:**
+**Illustrative listed-domain response:**
 ```json
 {
   "domain": "suspicious-site.xyz",
   "threat": true,
   "severity": "critical",
   "risk_score": 85,
-  "sources": ["primary", "community"],
-  "dns_active": true
+  "listed_in": "confirmed_and_community",
+  "lists": {"primary": true, "community": true, "primary_active": true},
+  "active": true,
+  "serving": false,
+  "flags": ["curated_blocklist", "community_reported", "dns_active", "multi_source"],
+  "matched_domain": "suspicious-site.xyz",
+  "checked_at": "2026-10-28T00:00:00.000Z"
 }
 ```
 
@@ -54,21 +63,9 @@ Up to **500 domains per request**.
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bar%20Chart.png" width="22" height="22" /> Threat Scoring
 
-| Signal | Points |
-|:-------|:------:|
-| In primary (curated) list | +40 |
-| In community list | +20 |
-| DNS currently active | +30 |
-| Confirmed by multiple sources | +10 |
-| Suspicious keywords (wallet, airdrop, metamask…) | +5 each |
-| Risky TLD (.xyz, .top, .club, .icu…) | +5 |
+Listed-domain results include `risk_score` (0–100), `severity`, `lists` and `flags`. The API evaluates curated/community listings, liveness, multiple sources and naming patterns. Use the returned verdict rather than reconstructing it from a hardcoded table of weights.
 
-| Score | Severity |
-|:-----:|:---------|
-| 70–100 | 🔴 Critical |
-| 40–69 | 🟠 High |
-| 20–39 | 🟡 Medium |
-| 1–19 | 🟢 Low |
+Severity values are **critical**, **high**, **medium** and **low**. Unlisted names may return separate `heuristic_score` and `heuristic_flags` fields. An unlisted result is not a safety guarantee. Response shapes and supported fields are documented in the [OpenAPI specification](https://api.destroy.tools/openapi.json).
 
 <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
 
@@ -79,7 +76,8 @@ Up to **500 domains per request**.
 import requests
 
 def check_domain(domain: str) -> dict:
-    r = requests.get(f"https://api.destroy.tools/v1/check?domain={domain}")
+    r = requests.get("https://api.destroy.tools/v1/check", params={"domain": domain}, timeout=30)
+    r.raise_for_status()
     return r.json()
 
 result = check_domain("suspicious-site.xyz")
@@ -94,17 +92,20 @@ import requests
 domains = ["site1.com", "site2.xyz", "site3.top"]
 r = requests.post(
     "https://api.destroy.tools/v1/check/bulk",
-    json={"domains": domains}
+    json={"domains": domains},
+    timeout=30,
 )
-for result in r.json():
-    if result["threat"]:
-        print(f"{result['domain']} — {result['severity']}")
+r.raise_for_status()
+for domain, result in r.json()["results"].items():
+    if result.get("threat"):
+        print(f"{domain} — {result.get('severity', 'listed')}")
 ```
 
 **JavaScript:**
 ```javascript
 async function checkDomain(domain) {
-  const r = await fetch(`https://api.destroy.tools/v1/check?domain=${domain}`);
+  const r = await fetch(`https://api.destroy.tools/v1/check?domain=${encodeURIComponent(domain)}`);
+  if (!r.ok) throw new Error(`API returned HTTP ${r.status}`);
   const data = await r.json();
   if (data.threat) console.warn(`PHISHING: ${data.severity} (${data.risk_score})`);
   return data;
